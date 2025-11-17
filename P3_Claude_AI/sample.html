@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 ways Claude can work with you</title>
+    <style>
+        /* Reset styles for email clients */
+        body, table, td, p, a, li, blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+        
+        /* Main styles */
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        
+        .header {
+            background-color: #D2704C;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .logo::before {
+            content: "✱ ";
+            margin-right: 8px;
+        }
+        
+        .main-title {
+            font-size: 24px;
+            font-weight: 400;
+            text-align: center;
+            margin: 30px 20px;
+            color: #333;
+            line-height: 1.3;
+        }
+        
+        .ways-list {
+            background-color: #D2704C;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        
+        .ways-item {
+            color: white;
+            font-size: 18px;
+            font-weight: 400;
+            margin: 20px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .ways-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .ways-number {
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        
+        .motivation-text {
+            text-align: center;
+            padding: 20px 40px;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 30px 0;
+        }
+        
+        .cta-button {
+            display: block;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 20px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin: 40px 20px 20px 20px;
+            color: #333;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin: 0 20px 30px 20px;
+            line-height: 1.4;
+        }
+        
+        .feature-section {
+            padding: 30px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .feature-section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .feature-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 10px 0;
+        }
+        
+        .feature-try {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .feature-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature-cta {
+            display: inline-block;
+            color: #D2704C;
+            text-decoration: underline;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .footer {
+            background-color: #000;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .footer-tagline {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            margin: 20px 0;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+        }
+        
+        .app-badges {
+            margin: 20px 0;
+        }
+        
+        .app-badge {
+            display: inline-block;
+            margin: 5px;
+            height: 40px;
+        }
+        
+        .footer-legal {
+            font-size: 10px;
+            color: #666;
+            line-height: 1.4;
+            margin-top: 20px;
+        }
+        
+        /* Responsive styles */
+        @media screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+            }
+            
+            .main-title {
+                font-size: 20px !important;
+                margin: 20px 15px !important;
+            }
+            
+            .ways-list {
+                margin: 15px !important;
+                padding: 20px !important;
+            }
+            
+            .ways-item {
+                font-size: 16px !important;
+            }
+            
+            .motivation-text {
+                padding: 15px 20px !important;
+                font-size: 14px !important;
+            }
+            
+            .cta-button {
+                margin: 15px !important;
+                padding: 12px 20px !important;
+            }
+            
+            .feature-section {
+                padding: 20px 15px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="logo">Claude</h1>
+        </div>
+        
+        <!-- Main Title -->
+        <h2 class="main-title">5 ways Claude can work with you</h2>
+        
+        <!-- Ways List -->
+        <div class="ways-list">
+            <div class="ways-item">
+                <span class="ways-number">1.</span>Email management
+            </div>
+            <div class="ways-item">
+                <span class="ways-number">2.</span>Research assistant
+            </div>
+            <div class="ways-item">
+                <span class="ways-number">3.</span>Content creation
+            </div>
+            <div class="ways-item">
+                <span class="ways-number">4.</span>Problem-solving
+            </div>
+            <div class="ways-item">
+                <span class="ways-number">5.</span>Meeting prep
+            </div>
+        </div>
+        
+        <!-- Motivation Text -->
+        <div class="motivation-text">
+            Life can be busy! Imagine what you could do with a few more hours in your day? Claude can give you those hours back.
+        </div>
+        
+        <!-- Main CTA -->
+        <a href="#" class="cta-button">Chat with Claude</a>
+        
+        <!-- Section Header -->
+        <h3 class="section-title">Prompts to get you more time back in your day</h3>
+        <p class="section-subtitle">
+            The easiest way to get started is simply ask Claude a question or give Claude a task.<br>
+            Here are a few simple ideas:
+        </p>
+        
+        <!-- Feature Sections -->
+        <div class="feature-section">
+            <div class="feature-header">
+                <img src="/placeholder.svg?height=40&width=40" alt="Email management" class="feature-icon">
+                <h4 class="feature-title">Email management</h4>
+            </div>
+            <p class="feature-try"><strong>Try:</strong> "Help me write a diplomatic email declining a project opportunity."</p>
+            <p class="feature-description">
+                Claude can help draft emails for different situations, from follow-ups to sensitive communications.
+            </p>
+            <a href="#" class="feature-cta">Send this to Claude</a>
+        </div>
+        
+        <div class="feature-section">
+            <div class="feature-header">
+                <img src="/placeholder.svg?height=40&width=40" alt="Research assistant" class="feature-icon">
+                <h4 class="feature-title">Research assistant</h4>
+            </div>
+            <p class="feature-try"><strong>Try:</strong> "Summarize the latest trends in remote work technology."</p>
+            <p class="feature-description">
+                Need to gather information quickly? Claude can synthesize information on industry trends, competitors, or technical concepts.
+            </p>
+            <a href="#" class="feature-cta">Ask Claude for research help</a>
+        </div>
+        
+        <div class="feature-section">
+            <div class="feature-header">
+                <img src="/placeholder.svg?height=40&width=40" alt="Content creation" class="feature-icon">
+                <h4 class="feature-title">Content creation</h4>
+            </div>
+            <p class="feature-try"><strong>Try:</strong> "Help me outline a presentation on our quarterly results."</p>
+            <p class="feature-description">
+                Whether it's blog posts, social media content, or presentations, Claude can help generate ideas or draft content.
+            </p>
+            <a href="#" class="feature-cta">Create content with Claude</a>
+        </div>
+        
+        <div class="feature-section">
+            <div class="feature-header">
+                <img src="/placeholder.svg?height=40&width=40" alt="Problem-solving" class="feature-icon">
+                <h4 class="feature-title">Problem-solving</h4>
+            </div>
+            <p class="feature-try"><strong>Try:</strong> "Help me see the different approaches to solving this problem and potential solutions."</p>
+            <p class="feature-description">
+                Stuck on a challenging problem? Explain it to Claude to help you think through different approaches. Claude might ask questions that lead to breakthrough insights.
+            </p>
+            <a href="#" class="feature-cta">Problem solve with Claude</a>
+        </div>
+        
+        <div class="feature-section">
+            <div class="feature-header">
+                <img src="/placeholder.svg?height=40&width=40" alt="Meeting prep" class="feature-icon">
+                <h4 class="feature-title">Meeting prep</h4>
+            </div>
+            <p class="feature-try"><strong>Try:</strong> "Help me prep for my 10am marketing meeting by summarizing relevant emails and docs."</p>
+            <p class="feature-description">
+                Claude Pro and Max users can integrate their Google Workspace to search emails, review documents, and see calendar commitments.
+            </p>
+            <a href="#" class="feature-cta">Explore Pro and Max plan</a>
+        </div>
+        
+        <!-- Bottom CTA -->
+        <a href="#" class="cta-button">Chat with Claude</a>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">Claude</div>
+            <div class="footer-tagline">BY ANTHROPIC</div>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">💼</a>
+                <a href="#" class="social-icon">🐦</a>
+                <a href="#" class="social-icon">📺</a>
+            </div>
+            
+            <div class="app-badges">
+                <img src="/placeholder.svg?height=40&width=120" alt="Download on App Store" class="app-badge">
+                <img src="/placeholder.svg?height=40&width=120" alt="Get it on Google Play" class="app-badge">
+            </div>
+            
+            <div class="footer-legal">
+                Anthropic PBC, 548 Market St, PMB 95715, San Francisco, CA 94104<br><br>
+                You received this email because you're subscribed to our newsletter. To opt out of future emails, click unsubscribe.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
